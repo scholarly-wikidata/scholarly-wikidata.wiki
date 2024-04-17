@@ -5,7 +5,7 @@
 
 # Queries 
 
-<a id="q1">List of conferences in a given conference series (e.g., ISWC)</a>
+<a id="q1">List of conferences in a given conference series (e.g., ISWC)</a> [Try it in Wikidata](https://w.wiki/9ngv)
 
 ```sparql
 SELECT ?conf ?short_name ?countryLabel 
