@@ -1,7 +1,7 @@
 # Table of content
 
 1. [List of conferences in a given conference series](#q1)
-2. [Acceptance rates of different tracks in a given conference series](#2)
+2. [Acceptance rates of different tracks in a given conference series](#q2)
 
 
 # Queries 
