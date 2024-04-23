@@ -47,6 +47,8 @@ ORDER BY ?year
 ```
 
 <a id="q3">Number of attendees throughout years in a given conference series (e.g., ISWC)</a> [Try it in Wikidata](https://w.wiki/9rW5)
+
+```sparql
 SELECT ?year ?number_of_participants WHERE {
   ?event wdt:P179 wd:Q6053150 ;
          wdt:P580 ?datetime ;
