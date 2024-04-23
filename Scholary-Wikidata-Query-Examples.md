@@ -3,6 +3,7 @@
 1. [List of conferences in a given conference series](#q1)
 2. [Acceptance rates of different tracks in a given conference series](#q2)
 3. [Number of attendees throughout years in a given conference series](#q3)
+4. [Number of roles a researcher has had in a given conference series][#q4]
 
 
 # Queries 
@@ -60,8 +61,51 @@ SELECT ?year ?number_of_participants WHERE {
 ORDER BY ?year
 ```
 
-
-
-
+<a id="q4">Number of roles a researcher has had in a given conference series</a> [Try it in Wikidata](https://query.wikidata.org/#SELECT%20%28COUNT%28%3Frole%29%20AS%20%3Fnumber_of_roles%29%20%3Fperson%20%3FpersonLabel%20%28GROUP_CONCAT%28DISTINCT%20%3Frole%3B%20separator%3D%22%2C%20%22%29%20AS%20%3Froles%29%20WHERE%20%7B%0A%20%20%20%20%23%20set%20the%20conference%20series%0A%20%20%20%20BIND%20%28wd%3AQ6053150%20as%20%3Fconf%20%29%0A%20%20%20%20%7B%0A%20%20%20%20%20%20%23%20speaker%0A%20%20%20%20%20%20%3Fconf%20%5Ewdt%3AP179%20%2F%20wdt%3AP823%20%3Fperson%20.%0A%20%20%20%20%20%20BIND%28%22speaker%22%20AS%20%3Frole%29%0A%20%20%20%20%7D%0A%20%20%20%20UNION%0A%20%20%20%20%7B%0A%20%20%20%20%20%20%23%20organizer%0A%20%20%20%20%20%20%3Fconf%20%5Ewdt%3AP179%20%2F%20wdt%3AP664%20%3Fperson%20.%0A%20%20%20%20%20%20BIND%28%22organizer%22%20AS%20%3Frole%29%0A%20%20%20%20%7D%0A%20%20%20%20UNION%0A%20%20%20%20%7B%0A%20%20%20%20%20%20%23%20participant%0A%20%20%20%20%20%20%3Fperson%20%28wdt%3AP1344%20%7C%20%5Ewdt%3AP710%29%20%2F%20wdt%3AP179%20%3Fconf%20.%0A%20%20%20%20%20%20BIND%28%22participant%22%20AS%20%3Frole%29%0A%20%20%20%20%7D%0A%20%20%20%20UNION%0A%20%20%20%20%7B%0A%20%20%20%20%20%20%23%20editor%0A%20%20%20%20%20%20%3Fperson%20%28%5Ewdt%3AP98%20%2F%20wdt%3AP4745%29%20%2F%20wdt%3AP179%20%3Fconf%20.%0A%20%20%20%20%20%20BIND%28%22editor%20of%20proceedings%22%20AS%20%3Frole%29%0A%20%20%20%20%7D%0A%20%20%20%20UNION%0A%20%20%20%20%7B%0A%20%20%20%20%20%20%23%20author%0A%20%20%20%20%20%20%3Fperson%20%28%5Ewdt%3AP50%20%2F%20wdt%3AP1433%20%2F%20wdt%3AP4745%29%20%2F%20wdt%3AP179%20%3Fconf%20.%0A%20%20%20%20%20%20BIND%28%22author%22%20AS%20%3Frole%29%0A%20%20%20%20%7D%0A%20%20%20%20UNION%0A%20%20%20%20%7B%0A%20%20%20%20%20%20%23%20program%20committee%20member%0A%20%20%20%20%20%20%3Fconf%20%5Ewdt%3AP179%20%2F%20wdt%3AP5804%20%3Fperson%20.%0A%20%20%20%20%20%20BIND%28%22program%20committee%20member%22%20AS%20%3Frole%29%0A%20%20%20%20%7D%0A%20%20SERVICE%20wikibase%3Alabel%20%7B%20bd%3AserviceParam%20wikibase%3Alanguage%20%22%5BAUTO_LANGUAGE%5D%2Cen%2Cda%2Cde%2Ces%2Cfr%2Cjp%2Cno%2Cru%2Csv%2Czh%22.%20%7D%0A%7D%0AGROUP%20BY%20%3Fperson%20%3FpersonLabel%0AORDER%20BY%20DESC%28%3Fnumber_of_roles%29%0ALIMIT%201000%0A)
+```sparql
+SELECT (COUNT(?role) AS ?number_of_roles) ?person ?personLabel (GROUP_CONCAT(DISTINCT ?role; separator=", ") AS ?roles) WHERE {
+    # set the conference series
+    BIND (wd:Q6053150 as ?conf )
+    {
+      # speaker
+      ?conf ^wdt:P179 / wdt:P823 ?person .
+      BIND("speaker" AS ?role)
+    }
+    UNION
+    {
+      # organizer
+      ?conf ^wdt:P179 / wdt:P664 ?person .
+      BIND("organizer" AS ?role)
+    }
+    UNION
+    {
+      # participant
+      ?person (wdt:P1344 | ^wdt:P710) / wdt:P179 ?conf .
+      BIND("participant" AS ?role)
+    }
+    UNION
+    {
+      # editor
+      ?person (^wdt:P98 / wdt:P4745) / wdt:P179 ?conf .
+      BIND("editor of proceedings" AS ?role)
+    }
+    UNION
+    {
+      # author
+      ?person (^wdt:P50 / wdt:P1433 / wdt:P4745) / wdt:P179 ?conf .
+      BIND("author" AS ?role)
+    }
+    UNION
+    {
+      # program committee member
+      ?conf ^wdt:P179 / wdt:P5804 ?person .
+      BIND("program committee member" AS ?role)
+    }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "[AUTO_LANGUAGE],en,da,de,es,fr,jp,no,ru,sv,zh". }
+}
+GROUP BY ?person ?personLabel
+ORDER BY DESC(?number_of_roles)
+LIMIT 1000
 ```
+
 
