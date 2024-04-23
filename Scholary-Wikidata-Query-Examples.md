@@ -2,6 +2,7 @@
 
 1. [List of conferences in a given conference series](#q1)
 2. [Acceptance rates of different tracks in a given conference series](#q2)
+3. [Number of attendees throughout years in a given conference series](#q3)
 
 
 # Queries 
@@ -43,5 +44,22 @@ WHERE {
   SERVICE wikibase:label { bd:serviceParam wikibase:language "[AUTO_LANGUAGE],en". }
 }
 ORDER BY ?year
+```
+
+<a id="q3">Number of attendees throughout years in a given conference series (e.g., ISWC)</a> [Try it in Wikidata](https://w.wiki/9rW5)
+SELECT ?year ?number_of_participants WHERE {
+  ?event wdt:P179 wd:Q6053150 ;
+         wdt:P580 ?datetime ;
+         wdt:P1132 ?number_of_participants .
+  
+  BIND(STR(YEAR(?datetime)) AS ?year)
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "[AUTO_LANGUAGE],en". }
+}
+ORDER BY ?year
+```
+
+
+
+
 ```
 
