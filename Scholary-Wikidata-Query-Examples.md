@@ -3,7 +3,7 @@
 1. [List of conferences in a given conference series](#q1)
 2. [Acceptance rates of different tracks in a given conference series](#q2)
 3. [Number of attendees throughout years in a given conference series](#q3)
-4. [Number of roles a researcher has had in a given conference series][#q4]
+4. [Number of roles a researcher has had in a given conference series](#q4)
 
 
 # Queries 
