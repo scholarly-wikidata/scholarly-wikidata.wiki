@@ -6,6 +6,7 @@
 4. [Number of roles a researcher has had in a given conference series](#q4)
 5. [Gender balance in organization committees of a given conference series](#q5)
 6. [Imortant dates related to a given conference](#q6)
+7. [List of program committee members of a specific track with a specific role, e.g. SPC of research track](#q7)
 
 
 # Queries 
@@ -139,6 +140,17 @@ SELECT ?eventLabel ?trackLabel ?date WHERE {
   SERVICE wikibase:label { bd:serviceParam wikibase:language "[AUTO_LANGUAGE],en". }
 }
 ORDER BY ?date
+```
+
+<a id="q7">List of program committee members of a specific track with a specific role, e.g. SPC of research track</a> [Try it in Wikidata](https://w.wiki/9$KL)
+```sparql 
+SELECT ?memberLabel WHERE {
+  wd:Q119153957 p:P5804 ?st .
+  ?st ps:P5804 ?member;
+      pq:P518 wd:Q125208100; # research track
+      pq:P3831 wd:Q125364314 . # senior member
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "[AUTO_LANGUAGE],en". }
+}
 ```
 
 
