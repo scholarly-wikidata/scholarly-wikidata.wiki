@@ -7,6 +7,7 @@
 5. [Gender balance in organization committees of a given conference series](#q5)
 6. [Imortant dates related to a given conference](#q6)
 7. [List of program committee members of a specific track with a specific role, e.g. SPC of research track](#q7)
+8. [List the sponsors of a conference with their sponsorship level (if available)](#q8)
 
 
 # Queries 
@@ -153,4 +154,13 @@ SELECT ?memberLabel WHERE {
 }
 ```
 
+<a id="q8">List the sponsors of a conference with their sponsorship level (if available)</a> [Try it in Wikidata](https://w.wiki/9$Ki)
+```sparql 
+SELECT ?sponsorLabel ?sponsorLevelLabel WHERE {
+  wd:Q119153957 p:P859 ?st .
+  ?st ps:P859 ?sponsor .
+  OPTIONAL { ?st pq:P3831 ?sponsorLevel }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "[AUTO_LANGUAGE],en". }
+}
+```
 
