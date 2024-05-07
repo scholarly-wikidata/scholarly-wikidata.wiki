@@ -4,6 +4,7 @@
 2. [Acceptance rates of different tracks in a given conference series](#q2)
 3. [Number of attendees throughout years in a given conference series](#q3)
 4. [Number of roles a researcher has had in a given conference series](#q4)
+5. [Gender balance in organization committees of a given conference series](#q5)
 
 
 # Queries 
@@ -106,6 +107,26 @@ SELECT (COUNT(?role) AS ?number_of_roles) ?person ?personLabel (GROUP_CONCAT(DIS
 GROUP BY ?person ?personLabel
 ORDER BY DESC(?number_of_roles)
 LIMIT 1000
+```
+
+<a id="q5">Gender balance in organization committees of a given conference series</a> [Try it in Wikidata](https://w.wiki/9nnJ)
+```sparql
+SELECT ?short_name 
+       ?genderLabel 
+       (COUNT(?genderLabel) AS ?genderCount) 
+       (group_concat((?name); SEPARATOR=", ") as ?organizers) WHERE {
+  ?conf wdt:P179 wd:Q6053150;
+        wdt:P664 ?organizer;
+        wdt:P1813 ?short_name .
+  ?organizer wdt:P21 ?gender;
+             rdfs:label ?name .
+  FILTER(lang(?name) = "en")
+             
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "[AUTO_LANGUAGE],en". }
+}
+GROUP BY ?short_name ?genderLabel
+ORDER BY ?short_name
+
 ```
 
 
