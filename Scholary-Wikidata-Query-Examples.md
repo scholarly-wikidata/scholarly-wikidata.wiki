@@ -5,6 +5,7 @@
 3. [Number of attendees throughout years in a given conference series](#q3)
 4. [Number of roles a researcher has had in a given conference series](#q4)
 5. [Gender balance in organization committees of a given conference series](#q5)
+6. [Imortant dates related to a given conference](#q6)
 
 
 # Queries 
@@ -126,7 +127,18 @@ SELECT ?short_name
 }
 GROUP BY ?short_name ?genderLabel
 ORDER BY ?short_name
+```
 
+<a id="q6">Imortant dates related to a given conference</a> [Try it in Wikidata](https://w.wiki/9$J7)
+```sparql 
+SELECT ?eventLabel ?trackLabel ?date WHERE {
+  wd:Q119153957 p:P793 ?st .
+  ?st ps:P793 ?event;
+      pq:P585 ?date .
+  OPTIONAL { ?st pq:P518 ?track }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "[AUTO_LANGUAGE],en". }
+}
+ORDER BY ?date
 ```
 
 
