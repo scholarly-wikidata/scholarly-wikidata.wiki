@@ -6,6 +6,8 @@
 - [The Bibliographic Ontology](http://purl.org/ontology/bibo/)
 - [schema.org Ontology](http://schema.org/) 
 
+# Mapping between different ontologies 
+
 ## Roles and Committees 
 
 | Main property                  | Subproperties                                                                                                       | Wikidata                                                                                                                      | Scholarly Data Conference                                                                        | Scientific Events Ontology (SEO)                                                                                                                                                                         | Semantic Web Conference Ontology                            | schema.org                        |
@@ -75,7 +77,8 @@ Conference track | Resource, Research, Industry, Challenge, Demos tracks | confe
 ## Submission and Review Process
 | Main property                  | Subproperties                                                                                                       | Wikidata                                                                                                                      | Scholarly Data Conference                                                                        | Scientific Events Ontology (SEO)                                                                                                                                                                         | Semantic Web Conference Ontology                            | schema.org                        |
 |--------------------------------|---------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------|-----------------------------------|
-Abstract deadline | | | | seo:abstractDeadline |
-Submission deadline | | | | seo:submissionDeadline |
-Notification deadline | | | | seo:notificationDate |
+Abstract deadline | | abstract submission deadline(Q59399035)| | seo:abstractDeadline |
+Submission deadline | | paper submission deadline(Q47483633) | | seo:submissionDeadline |
+Notification deadline | | acceptance notification deadline(Q125207682) | | seo:notificationDate |
 Review Aspect | | | | | | schema:reviewAspect |
+Camera-ready deadline | | camera-ready version due(Q112053265)| | | | |
